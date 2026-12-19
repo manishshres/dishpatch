@@ -80,6 +80,7 @@ public final class ReceiptFormats {
     return words(name).getFirst();
   }
 
+  /** The words of a name, ignoring extra spaces. */
   private static List<String> words(String text) {
     return WHITESPACE.splitAsStream(text.strip()).toList();
   }
