@@ -109,7 +109,7 @@ public class FeeReportController {
   @GetMapping("/order-fees")
   @Operation(
       operationId = "listOrderFeeMonths",
-      summary = "Count orders with and without a Dishpatch fee, by location and month",
+      summary = "Count orders with and without the service fee, by location and month",
       description =
           "Months are in each location's own time zone. Cancelled orders and card orders that were"
               + " never paid are left out.")
