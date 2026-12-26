@@ -60,16 +60,16 @@ public class DisputeAlertMailer {
       return;
     }
     DisputeNotice notice = dispute.get();
-    // An archived location has no profile, but its owner still has to answer.
-    Optional<LocationProfile> location = locations.find(notice.locationId());
-    ZoneId zone = location.map(LocationProfile::timeZone).orElse(ZoneOffset.UTC);
     Map<String, Object> variables = new HashMap<>();
     variables.put("name", owner.get().name());
     variables.put("orderNumber", notice.orderNumber());
     variables.put(
         "amount", EmailMoney.format(notice.amount().amount(), notice.amount().currency()));
     variables.put("inquiry", notice.inquiry());
+    // An archived location has no profile, but its owner still has to answer.
+    Optional<LocationProfile> location = locations.find(notice.locationId());
     location.ifPresent(place -> variables.put("location", place.name()));
+    ZoneId zone = location.map(LocationProfile::timeZone).orElse(ZoneOffset.UTC);
     notice
         .evidenceDueBy()
         .ifPresent(due -> variables.put("dueBy", EmailTimes.formatWithYear(due, zone)));

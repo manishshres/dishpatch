@@ -30,8 +30,8 @@ import org.springframework.jdbc.core.simple.JdbcClient;
 /**
  * Disputes over real HTTP (KAN-223), with Stripe's API stubbed: dispute events record the dispute
  * on its order, and a lost dispute returns what is left of the Dishpatch fee to the restaurant on
- * the platform account, once, whatever refunds already returned. A won dispute keeps the fee. Owners
- * are emailed about a new dispute once, and a location's disputes are listed (KAN-234).
+ * the platform account, once, whatever refunds already returned. A won dispute keeps the fee.
+ * Owners are emailed about a new dispute once, and a location's disputes are listed (KAN-234).
  */
 class DisputeE2eIT extends ApiE2eTest {
 

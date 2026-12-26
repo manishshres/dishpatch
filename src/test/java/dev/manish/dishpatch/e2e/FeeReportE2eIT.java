@@ -50,9 +50,7 @@ class FeeReportE2eIT extends ApiE2eTest {
     paid("2026-12-01T03:00:00Z", "0.59", "0.70");
 
     operator()
-        .get(
-            "%s?from=2026-12-01&to=2026-12-31&tenantId=%s"
-                .formatted(PROCESSING, tenant.getId()))
+        .get("%s?from=2026-12-01&to=2026-12-31&tenantId=%s".formatted(PROCESSING, tenant.getId()))
         .expectStatus()
         .isOk()
         .expectBody()
@@ -136,7 +134,8 @@ class FeeReportE2eIT extends ApiE2eTest {
 
   @Test
   void rangeThatEndsBeforeItStarts_isRefused() {
-    operator().get("%s?from=2026-12-02&to=2026-12-01".formatted(PROCESSING))
+    operator()
+        .get("%s?from=2026-12-02&to=2026-12-01".formatted(PROCESSING))
         .expectStatus()
         .isBadRequest();
     operator().get("%s?from=2026-12&to=2026-11".formatted(ORDERS)).expectStatus().isBadRequest();
@@ -157,8 +156,7 @@ class FeeReportE2eIT extends ApiE2eTest {
 
   private ApiSession operator() {
     ApiSession session = browser(tenant);
-    session.useAccessToken(
-        tokens.issueForOperator(UUID.randomUUID(), List.of("OPERATOR")).value());
+    session.useAccessToken(tokens.issueForOperator(UUID.randomUUID(), List.of("OPERATOR")).value());
     return session;
   }
 

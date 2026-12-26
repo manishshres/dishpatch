@@ -47,8 +47,7 @@ class DisputeAlertsTest {
     verify(scheduler, times(2)).scheduleIfNotExists(captor.capture());
     assertThat(captor.getAllValues())
         .extracting(SchedulableInstance::getId)
-        .containsExactly(
-            "%s:%s".formatted(disputeId, first), "%s:%s".formatted(disputeId, second));
+        .containsExactly("%s:%s".formatted(disputeId, first), "%s:%s".formatted(disputeId, second));
     DisputeAlertTask data =
         (DisputeAlertTask) captor.getAllValues().getLast().getTaskInstance().getData();
     assertThat(data.disputeId()).isEqualTo(disputeId);

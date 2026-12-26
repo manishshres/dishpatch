@@ -27,8 +27,7 @@ class FeeReportsTest {
 
   private final FeeReportRows rows = mock(FeeReportRows.class);
   private final FeeReports reports =
-      new FeeReports(
-          rows, Clock.fixed(Instant.parse("2026-12-26T12:00:00Z"), ZoneOffset.UTC));
+      new FeeReports(rows, Clock.fixed(Instant.parse("2026-12-26T12:00:00Z"), ZoneOffset.UTC));
 
   @Test
   void processingFees_withoutRange_coverThirtyDaysUpToToday() {
@@ -50,8 +49,7 @@ class FeeReportsTest {
 
     verify(rows)
         .orderFees(
-            new FeeReportFilter(
-                LocalDate.of(2026, 1, 1), LocalDate.of(2026, 12, 31), null, null),
+            new FeeReportFilter(LocalDate.of(2026, 1, 1), LocalDate.of(2026, 12, 31), null, null),
             PAGE);
   }
 
@@ -59,15 +57,13 @@ class FeeReportsTest {
   void rangesThatEndBeforeTheyStart_orAreTooLong_areRefused() {
     LocalDate day = LocalDate.of(2026, 12, 1);
     refused(() ->
-        reports.processingFees(
-            Optional.of(day), Optional.of(day.minusDays(1)), null, null, PAGE));
+        reports.processingFees(Optional.of(day), Optional.of(day.minusDays(1)), null, null, PAGE));
     refused(() ->
         reports.processingFees(
             Optional.of(day), Optional.of(day.plusDays(FeeReports.MAX_DAYS)), null, null, PAGE));
     YearMonth month = YearMonth.of(2025, 12);
     refused(() ->
-        reports.orderFees(
-            Optional.of(month), Optional.of(month.plusMonths(12)), null, null, PAGE));
+        reports.orderFees(Optional.of(month), Optional.of(month.plusMonths(12)), null, null, PAGE));
 
     verifyNoInteractions(rows);
   }

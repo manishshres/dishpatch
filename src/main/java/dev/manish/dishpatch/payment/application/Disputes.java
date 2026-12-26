@@ -30,10 +30,11 @@ import org.springframework.transaction.annotation.Transactional;
 
 /**
  * Keeps each disputed payment's dispute as Stripe reports it (KAN-223). A new dispute also flags
- * the payment for staff and, unless it is over already, tells the owners (KAN-234). When a dispute closes as lost, Dishpatch returns what is left of its fee
- * to the restaurant: its fee less what refunds already returned, so the restaurant never gets it
- * twice. The points the order earned are taken back too (KAN-331). A won dispute keeps the fee, a
- * closed inquiry changes nothing, and a returned fee is never taken back.
+ * the payment for staff and, unless it is over already, tells the owners (KAN-234). When a dispute
+ * closes as lost, Dishpatch returns what is left of its fee to the restaurant: its fee less what
+ * refunds already returned, so the restaurant never gets it twice. The points the order earned are
+ * taken back too (KAN-331). A won dispute keeps the fee, a closed inquiry changes nothing, and a
+ * returned fee is never taken back.
  */
 @Service
 public class Disputes {

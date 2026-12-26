@@ -199,7 +199,8 @@ public class OrderConfirmationMailer {
   private static void row(
       List<Map<String, String>> rows, String label, Money amount, boolean always) {
     if (always || amount.amount().signum() != 0) {
-      rows.add(Map.of("label", label, "amount", EmailMoney.format(amount.amount(), amount.currency())));
+      rows.add(
+          Map.of("label", label, "amount", EmailMoney.format(amount.amount(), amount.currency())));
     }
   }
 }

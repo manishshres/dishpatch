@@ -180,10 +180,7 @@ public class FeeReportRows {
             .query(mapper)
             .list();
     long total =
-        jdbc.acrossTenants(COUNT.formatted(filtered))
-            .params(values)
-            .query(Long.class)
-            .single();
+        jdbc.acrossTenants(COUNT.formatted(filtered)).params(values).query(Long.class).single();
     return new PageImpl<>(rows, pageable, total);
   }
 
